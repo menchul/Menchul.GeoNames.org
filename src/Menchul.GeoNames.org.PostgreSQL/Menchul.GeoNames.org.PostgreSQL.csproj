@@ -1,15 +1,15 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <Project Sdk="Microsoft.NET.Sdk">
 
-    <Import Project="..\props\Menchul.GeoNames.org.pckg.props" />
+  <Import Project="..\props\Menchul.GeoNames.org.pckg.props" />
 
-    <Import Project="..\targets\Microsoft.EntityFrameworkCore.Design.targets" />
-    <Import Project="..\targets\Npgsql.EntityFrameworkCore.PostgreSQL.targets" />
+  <Import Project="..\targets\Microsoft.EntityFrameworkCore.Design.targets" />
+  <Import Project="..\targets\Npgsql.EntityFrameworkCore.PostgreSQL.targets" />
 
-    <ItemGroup>
-        <ProjectReference Include="..\Menchul.GeoNames.org\Menchul.GeoNames.org.csproj" />
-    </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Menchul.GeoNames.org\Menchul.GeoNames.org.csproj" />
+  </ItemGroup>
 
-    <Import Project="..\targets\Microsoft.Extensions.Configuration.CommandLine.targets" />
+  <Import Project="..\targets\Microsoft.Extensions.Configuration.CommandLine.targets" />
 
 </Project>

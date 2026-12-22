@@ -7,6 +7,11 @@
     <TargetFrameworks>net8.0;net10.0;net11.0</TargetFrameworks>
   </PropertyGroup>
 
+  <PropertyGroup Condition="'$(LocalPackage)'=='true'">
+    <LocalPackageTimestamp Condition="'$(LocalPackageTimestamp)'==''">$([System.DateTime]::Now.ToString('yyyy-MM-dd-HH-mm'))</LocalPackageTimestamp>
+    <Version>$(Version)-beta$(LocalPackageTimestamp)</Version>
+  </PropertyGroup>
+
   <PropertyGroup Condition="'$(Configuration)'=='Release'">
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <PackageIcon>Menchul.png</PackageIcon>

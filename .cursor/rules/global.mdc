@@ -9,4 +9,5 @@ alwaysApply: true
 - All rules must be shown before answer in list with mark✅ include this. I want know, what rules was accepted before your answer.
 - Follow rules from file `General Technological and Non-Functional Requirements.txt`
 - Task is finished ONLY when: (1) user task conditions are met, (2) build succeeds, (3) rules from NFR / `.editorconfig` / `.cursor/rules/*` and any extra user conditions for this chat are verified. See `definition-of-done.mdc`.
+- Local NuGet packages MUST always use the prerelease suffix `-betaYYYY-MM-DD-HH-mm` (e.g. `4.0.0-beta2026-12-22-18-09`; hyphens instead of underscores per SemVer 2.0) via `pack_local.cmd` or `-p:LocalPackage=true`.
 - Ignore files: NLog.xsd

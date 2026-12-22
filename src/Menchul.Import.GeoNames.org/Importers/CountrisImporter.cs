@@ -24,11 +24,6 @@ internal sealed class CountriesImporter : BaseImporter
 
     protected override async Task ImportData()
     {
-        await __dbContext.Countries.ExecuteDeleteAsync();
-
-        await __dbContext.SaveChangesAsync();
-
-
         string[] lines = await File.ReadAllLinesAsync(LocalFileName, __encoding);
 
         for (ulong i = FirstRow - 1; i < (ulong)lines.Length; i++)
@@ -73,6 +68,13 @@ internal sealed class CountriesImporter : BaseImporter
             }
         }
 
+
+        await __dbContext.SaveChangesAsync();
+    }
+
+    public override async Task ClearDataAsync()
+    {
+        await __dbContext.Countries.ExecuteDeleteAsync();
 
         await __dbContext.SaveChangesAsync();
     }

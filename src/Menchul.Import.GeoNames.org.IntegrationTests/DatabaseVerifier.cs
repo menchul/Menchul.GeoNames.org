@@ -25,7 +25,7 @@ internal sealed class DatabaseVerifier
         __logger.LogInformation(verifyLog);
 
         var factory = new GeoNamesOrgSQLiteDbContextFactory(connectionString);
-        await using var dbContext = factory.CreateDbContext();
+        await using GeoNamesOrgSQLiteDbContext dbContext = factory.CreateDbContext();
 
         IReadOnlyList<TableCountResult> results = await QueryTableCountsAsync(dbContext);
 

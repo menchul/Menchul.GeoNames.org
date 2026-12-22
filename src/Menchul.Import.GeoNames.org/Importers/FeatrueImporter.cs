@@ -41,13 +41,6 @@ internal class FeatureCodesImporter : BaseImporter
             await DownloadFile(fileURL, localFileName);
         }
 
-
-        await __dbContext.FeatureCodeNames.ExecuteDeleteAsync();
-
-        await __dbContext.FeatureCodes.ExecuteDeleteAsync();
-
-        await __dbContext.SaveChangesAsync();
-
         if (!__languages.Contains("en"))
         {
             __languages.Add("en");
@@ -122,6 +115,15 @@ internal class FeatureCodesImporter : BaseImporter
         await __dbContext.FeatureCodes.AddRangeAsync(featureCodes);
 
         await __dbContext.FeatureCodeNames.AddRangeAsync(names);
+
+        await __dbContext.SaveChangesAsync();
+    }
+
+    public override async Task ClearDataAsync()
+    {
+        await __dbContext.FeatureCodeNames.ExecuteDeleteAsync();
+
+        await __dbContext.FeatureCodes.ExecuteDeleteAsync();
 
         await __dbContext.SaveChangesAsync();
     }

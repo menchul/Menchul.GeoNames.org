@@ -112,6 +112,8 @@ internal abstract class BaseImporter
 
     protected abstract Task ImportData();
 
+    public abstract Task ClearDataAsync();
+
 
     protected static string? GetNullIfEmpty(string s)
     {

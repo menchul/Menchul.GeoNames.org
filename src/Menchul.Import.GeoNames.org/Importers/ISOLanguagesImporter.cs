@@ -26,11 +26,6 @@ internal class ISOLanguagesImporter : BaseImporter
 
     protected override async Task ImportData()
     {
-        await __dbContext.ISOLanguages.ExecuteDeleteAsync();
-
-        await __dbContext.SaveChangesAsync();
-
-
         string[] lines = await File.ReadAllLinesAsync(LocalFileName, __encoding);
 
         var languages = new List<ISOLanguage>();
@@ -87,5 +82,12 @@ internal class ISOLanguagesImporter : BaseImporter
         await __dbContext.SaveChangesAsync();
 
         await File.WriteAllLinesAsync("iso-languagecodes_duplicates.txt", duplicates);
+    }
+
+    public override async Task ClearDataAsync()
+    {
+        await __dbContext.ISOLanguages.ExecuteDeleteAsync();
+
+        await __dbContext.SaveChangesAsync();
     }
 }

@@ -30,14 +30,6 @@ internal class GeoNamesImporter : BaseImporter
 
     protected override async Task ImportData()
     {
-        __logger.LogDebug("Deleting old data...");
-
-        await __dbContext.GeoNames.ExecuteDeleteAsync();
-
-        await __dbContext.SaveChangesAsync();
-
-        __logger.LogDebug("Old data was deleted.");
-
         string fileName = Path.Combine(ArchiveFolder, DumpFileNames.AllCountriesTxt);
 
         ulong i = 0;
@@ -220,5 +212,16 @@ internal class GeoNamesImporter : BaseImporter
 
             throw;
         }
+    }
+
+    public override async Task ClearDataAsync()
+    {
+        __logger.LogDebug("Deleting old data...");
+
+        await __dbContext.GeoNames.ExecuteDeleteAsync();
+
+        await __dbContext.SaveChangesAsync();
+
+        __logger.LogDebug("Old data was deleted.");
     }
 }

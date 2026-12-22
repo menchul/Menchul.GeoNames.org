@@ -81,6 +81,11 @@ public static class Program
         using IServiceScope scope = serviceProvider.CreateScope();
         BaseImporter[] importers = scope.ServiceProvider.GetServices<BaseImporter>().OrderBy(i => i.Order).ToArray();
 
+        for (int i = importers.Length - 1; i >= 0; i--)
+        {
+            await importers[i].ClearDataAsync();
+        }
+
         foreach (BaseImporter importer in importers)
         {
             await importer.DoImport();

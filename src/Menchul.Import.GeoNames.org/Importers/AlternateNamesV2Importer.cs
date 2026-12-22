@@ -104,14 +104,6 @@ internal class AlternateNamesV2Importer : BaseImporter
 
     protected override async Task ImportData()
     {
-        __logger.LogDebug("Deleting old data...");
-
-        await __dbContext.AlternateNamesV2.ExecuteDeleteAsync();
-
-        await __dbContext.SaveChangesAsync();
-
-        __logger.LogDebug("Old data was deleted.");
-
         HashSet<uint>? geoNamesIds = await __dbContext.GeoNames.Select(x => x.GeoNameId).OrderBy(x => x).ToHashSetAsync();
 
         string fileName = Path.Combine(ArchiveFolder, DumpFileNames.AlternateNamesV2Txt);
@@ -278,6 +270,17 @@ internal class AlternateNamesV2Importer : BaseImporter
         await __dbContext.SaveChangesAsync();
 
         swLocal.Stop();
+    }
+
+    public override async Task ClearDataAsync()
+    {
+        __logger.LogDebug("Deleting old data...");
+
+        await __dbContext.AlternateNamesV2.ExecuteDeleteAsync();
+
+        await __dbContext.SaveChangesAsync();
+
+        __logger.LogDebug("Old data was deleted.");
     }
 
     private const string alphabet_ua = @"АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯ";

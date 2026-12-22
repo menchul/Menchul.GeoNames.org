@@ -5,6 +5,7 @@ Entity Framework Core library and data import tool for geographical data from th
 ## Target Frameworks
 * **.NET 8.0 (LTS)**
 * **.NET 10.0 (LTS)**
+* **.NET 11.0 (STS)**
 
 ## Solution Structure
 
@@ -17,7 +18,7 @@ Entity Framework Core library and data import tool for geographical data from th
 * **`Menchul.GeoNames.org.SQLite`**: EF Core migrations and `DbContext` implementation for SQLite.
 
 ### Import Utility
-* **`Menchul.Import.GeoNames.org`**: CLI application (`net10.0`) that automatically downloads dump files from GeoNames, extracts and parses them, and bulk-imports data into the target database.
+* **`Menchul.Import.GeoNames.org`**: CLI application (`net11.0`) that automatically downloads dump files from GeoNames, extracts and parses them, and bulk-imports data into the target database.
 
 ## Notes
 

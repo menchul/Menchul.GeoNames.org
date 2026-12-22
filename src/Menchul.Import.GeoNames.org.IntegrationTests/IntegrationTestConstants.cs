@@ -41,7 +41,7 @@ internal static class IntegrationTestConstants
     public static class EfCli
     {
         public const string DotnetCommand = "dotnet";
-        public const string TargetFramework = "net10.0";
+        public const string TargetFramework = "net11.0";
     }
 
     public static class Paths
